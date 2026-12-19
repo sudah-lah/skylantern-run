@@ -625,6 +625,14 @@ function drawClouds(ctx, cam, clouds, pal, time) {
     const s = cloud.s * p.scale * 0.52;
     if (s < 6) continue;
     ctx.save();
+    // Dusky underside first, offset down, then the lit tops over it so the
+    // cloud reads as a volume catching the last light, not a flat disc.
+    ctx.fillStyle = "rgba(74,48,86,0.38)";
+    for (const [ox, oy, r] of [[0, 0.16, 0.94], [-0.5, 0.24, 0.66], [0.52, 0.26, 0.7]]) {
+      ctx.beginPath();
+      ctx.ellipse(p.x + ox * s, p.y + oy * s * 0.42, r * s, r * s * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.fillStyle = pal.cloud;
     for (const [ox, oy, r] of [[0, 0, 1], [-0.55, 0.1, 0.72], [0.55, 0.12, 0.78], [-0.2, -0.22, 0.66], [0.28, -0.18, 0.6]]) {
       ctx.beginPath();
