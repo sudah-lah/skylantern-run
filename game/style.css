@@ -1,0 +1,37 @@
+/* Skylantern Run page shell: the game itself is one canvas, letterboxed to 16:9. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #160f24;
+  overflow: hidden;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 110%, #4a2350 0%, #241336 45%, #120b20 100%);
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 190, 120, 0.18);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  display: none;
+  color: #ffd9a8;
+  font-size: 18px;
+  text-align: center;
+  padding: 24px;
+}
+</style>
